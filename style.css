@@ -1,2086 +1,542 @@
-/* =====================================================
-   VARIABLES
-===================================================== */
+<!DOCTYPE html>
+<html lang="fr">
 
-:root {
+<head>
 
-    --primary: #087f8c;
+    <meta charset="UTF-8">
 
-    --primary-dark: #05616b;
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    --secondary: #0bb39c;
+    <meta name="description" content="MEDIC INFO GABON - Trouvez facilement les hôpitaux et pharmacies au Gabon.">
 
-    --blue: #3979d6;
+    <title>MEDIC INFO GABON</title>
 
-    --light: #f4f9f9;
+    <link rel="stylesheet" href="style.css">
 
-    --lighter: #f8fcfc;
+</head>
 
-    --white: #ffffff;
 
-    --text: #173b43;
+<body>
 
-    --muted: #71858b;
 
-    --border: #e2eeee;
+    <!-- =====================================================
+     HEADER
+===================================================== -->
 
-    --danger: #e65f5f;
+    <header class="header">
 
-    --shadow:
-        0 10px 30px rgba(13, 80, 90, 0.08);
+        <div class="header-container">
 
-    --radius: 18px;
+            <a href="#" class="logo-link" onclick="retourAccueil()">
 
-}
+                <div class="logo-icon">
+                    ⚕
+                </div>
 
+                <div class="logo-text">
 
-/* =====================================================
-   RESET
-===================================================== */
+                    <strong>
+                        MEDIC INFO
+                    </strong>
 
-* {
+                    <span>
+                        GABON
+                    </span>
 
-    box-sizing: border-box;
+                </div>
 
-    margin: 0;
+            </a>
 
-    padding: 0;
 
-}
+            <!-- Navigation ordinateur -->
 
+            <nav class="desktop-nav">
 
-html {
+                <button onclick="retourAccueil()">
+                    Accueil
+                </button>
 
-    scroll-behavior: smooth;
+                <button onclick="ouvrirProvince()">
+                    Provinces
+                </button>
 
-}
+                <button onclick="afficherAPropos()">
+                    À propos
+                </button>
 
+            </nav>
 
-body {
 
-    font-family:
-        "Segoe UI",
-        Arial,
-        sans-serif;
+            <button class="mobile-menu-button" onclick="toggleMobileMenu()" aria-label="Menu">
+                ☰
+            </button>
 
-    background: var(--light);
+        </div>
 
-    color: var(--text);
 
-    min-height: 100vh;
+        <!-- Navigation mobile -->
 
-}
+        <div id="mobileMenu" class="mobile-menu">
 
+            <button onclick="retourAccueil(); fermerMobileMenu();">
+                🏠 Accueil
+            </button>
 
-button,
-input,
-select {
+            <button onclick="ouvrirProvince(); fermerMobileMenu();">
+                🇬🇦 Provinces
+            </button>
 
-    font-family: inherit;
+            <button onclick="afficherAPropos(); fermerMobileMenu();">
+                ℹ️ À propos
+            </button>
 
-}
+        </div>
 
+    </header>
 
-button {
 
-    cursor: pointer;
 
-}
+    <!-- =====================================================
+     CONTENU PRINCIPAL
+===================================================== -->
 
+    <main class="main-container">
 
-/* =====================================================
-   HEADER
-===================================================== */
 
-.header {
+        <!-- =====================================================
+     ACCUEIL
+===================================================== -->
 
-    position: sticky;
+        <section id="accueil" class="page active">
 
-    top: 0;
+            <div class="hero">
 
-    z-index: 1000;
+                <div class="hero-content">
 
-    background:
-        rgba(255,255,255,0.95);
+                    <span class="hero-badge">
 
-    backdrop-filter: blur(12px);
+                        <img src="assets/images/drapeau-gabon.jpg" alt="Drapeau du Gabon">
 
-    border-bottom:
-        1px solid var(--border);
+                        Santé au Gabon
 
-}
+                    </span>
 
 
-.header-container {
+                    <h1>
+                        Trouvez facilement
+                        <span>un établissement de santé</span>
+                    </h1>
 
-    max-width: 1200px;
 
-    margin: auto;
+                    <p>
+                        Recherchez les hôpitaux et pharmacies
+                        disponibles dans les différentes provinces
+                        du Gabon.
+                    </p>
 
-    height: 76px;
 
-    padding:
-        0 25px;
+                    <button class="primary-button" onclick="ouvrirProvince()">
 
-    display: flex;
+                        Commencer la recherche
 
-    align-items: center;
+                        <span>→</span>
 
-    justify-content: space-between;
+                    </button>
 
-}
+                </div>
 
 
-.logo-link {
+              
 
-    display: flex;
+            </div> <br><br>
+<div>  <div class="hero-card">
 
-    align-items: center;
+                    <div class="hero-card-icon">
+                        🏥
+                    </div>
 
-    gap: 10px;
+                    <h3>
+                        Votre santé,
+                        notre priorités
+                    </h3>
 
-    text-decoration: none;
+                    <p>
+                        Accédez rapidement aux informations
+                        des établissements de santé.
+                    </p>
 
-    color: var(--text);
+                </div></div>
+<br><br>
 
-}
+            <!-- Services -->
 
+            <div class="section-heading">
 
-.logo-icon {
+                <span>
+                    Nos services
+                </span>
 
-    width: 45px;
+                <h2>
+                    Que recherchez-vous ?
+                </h2>
 
-    height: 45px;
+            </div>
 
-    border-radius: 13px;
 
-    display: flex;
+            <div class="service-grid">
 
-    align-items: center;
+                <button class="service-card hospital-card" onclick="ouvrirProvincePourType('hopitaux')">
 
-    justify-content: center;
+                    <div class="service-icon">
+                        🏥
+                    </div>
 
-    background:
-        linear-gradient(
-            135deg,
-            var(--primary),
-            var(--secondary)
-        );
+                    <div>
 
-    color: white;
+                        <h3>
+                            Hôpitaux
+                        </h3>
 
-    font-size: 27px;
+                        <p>
+                            Trouver une structure hospitalière
+                        </p>
 
-}
+                    </div>
 
+                    <span class="service-arrow">
+                        →
+                    </span>
 
-.logo-text {
+                </button>
 
-    display: flex;
 
-    flex-direction: column;
+                <button class="service-card pharmacy-card" onclick="ouvrirProvincePourType('pharmacies')">
 
-    line-height: 1.1;
+                    <div class="service-icon">
+                        💊
+                    </div>
 
-}
+                    <div>
 
+                        <h3>
+                            Pharmacies
+                        </h3>
 
-.logo-text strong {
+                        <p>
+                            Trouver une pharmacie
+                        </p>
 
-    font-size: 17px;
+                    </div>
 
-}
+                    <span class="service-arrow">
+                        →
+                    </span>
 
+                </button>
 
-.logo-text span {
+            </div>
 
-    font-size: 11px;
+        </section>
 
-    color: var(--primary);
 
-    font-weight: 700;
 
-    letter-spacing: 2px;
+        <!-- =====================================================
+     PROVINCES
+===================================================== -->
 
-}
+       
+<section id="provinces" class="page provinces-background">
 
+    <div class="page-overlay">
 
-/* =====================================================
-   DESKTOP NAV
-===================================================== */
+        <div class="page-header">
 
-.desktop-nav {
+            <button class="back-button" onclick="retourAccueil()">
+                ← Retour
+            </button>
 
-    display: flex;
+            <span class="hero-badge">
+                <img src="assets/images/drapeau-gabon.jpg"
+                     alt="Drapeau du Gabon">
+                Santé au Gabon
+            </span>
 
-    align-items: center;
+            <h1>Choisir une province</h1>
 
-    gap: 8px;
+            <p>
+                Sélectionnez une province pour voir
+                les établissements disponibles.
+            </p>
 
-}
+        </div>
 
+        <!-- Liste provinces -->
+        <div id="listeProvinces" class="province-grid">
+            <!-- Généré par JavaScript -->
+        </div>
 
-.desktop-nav button {
+    </div>
 
-    border: none;
+</section>
 
-    background: transparent;
 
-    padding: 10px 15px;
 
-    border-radius: 10px;
+        <!-- =====================================================
+     SERVICES D'UNE PROVINCE
+===================================================== -->
 
-    color: var(--text);
+        <section id="services" class="page">
 
-    font-weight: 600;
+            <div class="page-header">
 
-}
+                <button class="back-button" onclick="retourProvince()">
+                    ← Retour aux provinces
+                </button>
 
 
-.desktop-nav button:hover {
+                <span class="page-badge">
+                    Province sélectionnée
+                </span>
 
-    background: #eaf7f6;
 
-    color: var(--primary);
+                <h1 id="nomProvince">
+                </h1>
 
-}
 
+            </div>
 
-/* =====================================================
-   MOBILE MENU
-===================================================== */
 
-.mobile-menu-button {
 
-    display: none;
+            <div class="service-choice-grid">
 
-    border: none;
 
-    background: #eaf7f6;
+                <button class="big-service-card hospital-card" onclick="afficherHopitaux()">
 
-    color: var(--primary);
+                    <div class="big-icon">
+                        🏥
+                    </div>
 
-    width: 43px;
+                    <h2>
+                        Hôpitaux
+                    </h2>
 
-    height: 43px;
+                    <p>
+                        Structures hospitalières
+                    </p>
 
-    border-radius: 12px;
+                    <span>
+                        Voir les établissements →
+                    </span>
 
-    font-size: 22px;
+                </button>
 
-}
 
 
-.mobile-menu {
+                <button class="big-service-card pharmacy-card" onclick="afficherPharmacies()">
 
-    display: none;
+                    <div class="big-icon">
+                        💊
+                    </div>
 
-    padding: 10px 20px 18px;
+                    <h2>
+                        Pharmacies
+                    </h2>
 
-    border-top:
-        1px solid var(--border);
+                    <p>
+                        Pharmacies disponibles
+                    </p>
 
-}
+                    <span>
+                        Voir les pharmacies →
+                    </span>
 
+                </button>
 
-.mobile-menu.show {
+            </div>
 
-    display: block;
+        </section>
 
-}
 
 
-.mobile-menu button {
+        <!-- =====================================================
+     RESULTATS
+===================================================== -->
 
-    width: 100%;
+        <section id="resultats" class="page">
 
-    padding: 13px;
+            <div class="page-header">
 
-    border: none;
+                <button class="back-button" onclick="retourServices()">
+                    ← Retour
+                </button>
 
-    background: transparent;
 
-    text-align: left;
+                <span id="resultatBadge" class="page-badge">
+                </span>
 
-    border-radius: 10px;
 
-    color: var(--text);
+                <h1 id="titre">
+                </h1>
 
-    font-weight: 600;
 
-}
+                <p id="descriptionResultats">
+                </p>
 
+            </div>
 
-.mobile-menu button:hover {
 
-    background: #eaf7f6;
 
-}
+            <!-- Recherche établissement -->
 
+            <div class="search-box">
 
-/* =====================================================
-   MAIN
-===================================================== */
+                <span>
+                    🔎
+                </span>
 
-.main-container {
+                <input type="text" id="rechercheEtablissement" placeholder="Rechercher un établissement..."
+                    oninput="filtrerEtablissements()">
 
-    max-width: 1200px;
+            </div>
 
-    margin: auto;
 
-    min-height: calc(100vh - 160px);
 
-}
+            <!-- Liste -->
 
+            <div id="liste" class="establishment-grid">
 
-/* =====================================================
-   PAGES
-===================================================== */
+            </div>
 
-.page {
+        </section>
 
-    display: none;
 
-    padding:
-        45px 25px 60px;
 
-    animation:
-        pageIn 0.3s ease;
+        <!-- =====================================================
+     À PROPOS
+===================================================== -->
 
-}
+<section id="apropos" class="page apropos-background">
+            <div class="page-header">
 
+                <button class="back-button" onclick="retourAccueil()">
+                    ← Retour
+                </button>
 
-.page.active {
 
-    display: block;
+                <span class="page-badge">
+                    MEDIC INFO
+                </span>
 
-}
 
+                <h1>
+                   À PROPOS DE MEDIC INFO GABON
+                </h1>
 
-@keyframes pageIn {
+            </div>
 
-    from {
 
-        opacity: 0;
+            <div class="about-card">
 
-        transform:
-            translateY(10px);
+                <div class="about-icon">
+                    ⚕
+                </div>
 
-    }
+                <h2>
+                    MEDIC INFO GABON
+                </h2>
 
-    to {
+                <p>
+                
 
-        opacity: 1;
+MEDIC INFO GABON est une application web conçue pour faciliter l'accès à l'information sanitaire au Gabon.
 
-        transform:
-            translateY(0);
+<br><br> Notre plateforme permet aux utilisateurs de rechercher facilement les établissements de santé, notamment les hôpitaux, les centres médicaux et les pharmacies, en fonction de leur province.
 
-    }
+<br><br> Elle met à disposition les informations essentielles sur les structures sanitaires afin de permettre à chacun de les identifier et de les localiser plus rapidement.
 
-}
+<br><br> Notre ambition : Rapprocher les populations des services de santé grâce au numérique, en rendant l'information sanitaire plus accessible, plus claire et plus facile à consulter.
 
+                </p>
+<p> MEDIC INFO GABON – L'information sanitaire à portée de main.
+</p>
 
-/* =====================================================
-   HERO
-===================================================== */
+                <div class="about-features">
 
-.hero {
+                    <div>
+    <img 
+        src="assets/images/drapeau-gabon.jpg" 
+        alt="Drapeau du Gabon"
+        class="mini-drapeau"
+    >
 
-    display: grid;
+    <strong>
+        9 provinces
+    </strong>
+</div>
 
-    grid-template-columns:
-        1.5fr 0.8fr;
+                    <div>
+                        🏥
+                        <strong>
+                            Hôpitaux
+                        </strong>
+                    </div>
 
-    gap: 50px;
+                    <div>
+                        💊
+                        <strong>
+                            Pharmacies
+                        </strong>
+                    </div>
 
-    align-items: center;
+                    <div>
+                        📍
+                        <strong>
+                            Localisation
+                        </strong>
+                    </div>
 
-    padding:
-        50px 0 65px;
+                </div>
 
-}
+            </div>
 
+        </section>
 
-.hero-badge,
-.page-badge {
+    </main>
 
-    display: inline-block;
 
-    padding:
-        7px 12px;
 
-    border-radius: 30px;
+    <!-- =====================================================
+     FOOTER
+===================================================== -->
 
-    background: #e4f6f3;
+    <footer class="footer">
 
-    color: var(--primary);
+        <div>
 
-    font-size: 13px;
+            <strong>
+                MEDIC INFO GABON
+            </strong>
 
-    font-weight: 700;
+            <p>
+                La santé à portée de main.
+            </p>
 
-    margin-bottom: 18px;
+        </div>
 
-}
 
+        <p>
+            © 2026 MEDIC INFO GABON
+        </p>
 
-.hero h1 {
+    </footer>
 
-    font-size:
-        clamp(36px, 5vw, 60px);
 
-    line-height: 1.05;
 
-    max-width: 720px;
+    <script src="etablissements.js"></script>
 
-    margin-bottom: 22px;
+    <script src="app.js"></script>
 
-}
 
+</body>
 
-.hero h1 span {
-
-    color: var(--primary);
-
-}
-
-
-.hero p {
-
-    max-width: 650px;
-
-    color: var(--muted);
-
-    font-size: 18px;
-
-    line-height: 1.7;
-
-    margin-bottom: 30px;
-
-}
-
-
-.primary-button {
-
-    border: none;
-
-    border-radius: 13px;
-
-    padding:
-        15px 20px;
-
-    background:
-        linear-gradient(
-            135deg,
-            var(--primary),
-            var(--secondary)
-        );
-
-    color: white;
-
-    font-size: 16px;
-
-    font-weight: 700;
-
-    box-shadow:
-        0 8px 20px
-        rgba(8,127,140,0.20);
-
-}
-
-
-.primary-button span {
-
-    margin-left: 12px;
-
-}
-
-
-.primary-button:hover {
-
-    transform: translateY(-2px);
-
-}
- .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-
-    padding: 8px 14px;
-
-    border-radius: 30px;
-
-    background: #e4f6f3;
-
-    color: var(--primary);
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    margin-bottom: 18px;
-}
-
-.hero-badge img {
-    width: 24px;
-    height: 16px;
-
-    object-fit: cover;
-
-    border-radius: 2px;
-
-    display: block;
-
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
-}
-
-/* =====================================================
-   HERO CARD
-===================================================== */
-
-.hero-card {
-
-    background: white;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 25px;
-
-    padding: 35px;
-
-    box-shadow: var(--shadow);
-
-}
-
-
-.hero-card-icon {
-
-    width: 65px;
-
-    height: 65px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    background: #e5f7f4;
-
-    border-radius: 18px;
-
-    font-size: 32px;
-
-    margin-bottom: 20px;
-
-}
-
-
-.hero-card h3 {
-
-    font-size: 22px;
-
-    margin-bottom: 10px;
-
-}
-
-
-.hero-card p {
-
-    color: var(--muted);
-
-    line-height: 1.6;
-
-}
-
-
-/* =====================================================
-   SECTION TITLES
-===================================================== */
-
-.section-heading {
-
-    margin-bottom: 25px;
-
-}
-
-
-.section-heading span {
-
-    color: var(--primary);
-
-    font-weight: 700;
-
-    font-size: 14px;
-
-}
-
-
-.section-heading h2 {
-
-    font-size: 28px;
-
-    margin-top: 6px;
-
-}
-
-
-/* =====================================================
-   SERVICES
-===================================================== */
-
-.service-grid {
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, 1fr);
-
-    gap: 20px;
-
-}
-
-
-.service-card {
-
-    border: none;
-
-    text-align: left;
-
-    padding: 25px;
-
-    border-radius: 20px;
-
-    display: grid;
-
-    grid-template-columns:
-        auto 1fr auto;
-
-    gap: 18px;
-
-    align-items: center;
-
-    transition:
-        transform 0.2s,
-        box-shadow 0.2s;
-
-}
-
-
-.service-card:hover {
-
-    transform:
-        translateY(-4px);
-
-    box-shadow:
-        var(--shadow);
-
-}
-
-
-.hospital-card {
-
-    background:
-        linear-gradient(
-            135deg,
-            #e6f7f5,
-            #f7ffff
-        );
-
-}
-
-
-.pharmacy-card {
-
-    background:
-        linear-gradient(
-            135deg,
-            #edf4ff,
-            #fbfdff
-        );
-
-}
-
-
-.service-icon {
-
-    width: 60px;
-
-    height: 60px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    background: white;
-
-    border-radius: 17px;
-
-    font-size: 29px;
-
-    box-shadow:
-        0 5px 15px
-        rgba(0,0,0,0.06);
-
-}
-
-
-.service-card h3 {
-
-    font-size: 20px;
-
-    color: var(--text);
-
-}
-
-
-.service-card p {
-
-    color: var(--muted);
-
-    margin-top: 5px;
-
-}
-
-
-.service-arrow {
-
-    font-size: 24px;
-
-    color: var(--primary);
-
-}
-
-
-/* =====================================================
-   PAGE HEADER
-===================================================== */
-
-.page-header {
-
-    margin-bottom: 30px;
-
-}
-
-
-.page-header h1 {
-
-    font-size:
-        clamp(28px, 4vw, 40px);
-
-    margin-bottom: 10px;
-
-}
-
-
-.page-header p {
-
-    color: var(--muted);
-
-    line-height: 1.6;
-
-}
-
-
-.back-button {
-
-    border: none;
-
-    background: transparent;
-
-    color: var(--primary);
-
-    font-weight: 700;
-
-    padding: 8px 0;
-
-    margin-bottom: 25px;
-
-}
-
-
-.back-button:hover {
-
-    text-decoration: underline;
-
-}
-
-
-/* =====================================================
-   SEARCH
-===================================================== */
-
-.search-box {
-
-    background: white;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 15px;
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 12px;
-
-    padding:
-        0 17px;
-
-    margin-bottom: 25px;
-
-    box-shadow:
-        0 5px 15px
-        rgba(0,0,0,0.04);
-
-}
-
-
-.search-box span {
-
-    font-size: 19px;
-
-}
-
-
-.search-box input {
-
-    width: 100%;
-
-    border: none;
-
-    outline: none;
-
-    padding: 16px 0;
-
-    font-size: 15px;
-
-    background: transparent;
-
-}
-
-
-/* =====================================================
-   PROVINCES
-===================================================== */
-
-.province-grid {
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, 1fr);
-
-    gap: 15px;
-
-}
-
-
-.province-card {
-
-    border:
-        1px solid var(--border);
-
-    background: white;
-
-    padding: 20px;
-
-    border-radius: 17px;
-
-    text-align: left;
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 15px;
-
-    transition:
-        transform 0.2s,
-        box-shadow 0.2s;
-
-}
-
-
-.province-card:hover {
-
-    transform:
-        translateY(-3px);
-
-    box-shadow:
-        var(--shadow);
-
-    border-color:
-        #bce5df;
-
-}
-
-
-.province-number {
-
-    width: 40px;
-
-    height: 40px;
-
-    flex-shrink: 0;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    border-radius: 12px;
-
-    background: #e8f7f5;
-
-    color: var(--primary);
-
-    font-weight: 800;
-
-}
-
-
-.province-card h3 {
-
-    font-size: 15px;
-
-}
-
-
-.province-card p {
-
-    color: var(--muted);
-
-    font-size: 12px;
-
-    margin-top: 4px;
-
-}
-
-
-/* =====================================================
-   BLASONS DES PROVINCES
-===================================================== */
-
-.province-card-content {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.province-blason-wrapper {
-    width: 52px;
-    height: 52px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    background: #f4f9f9;
-    border-radius: 12px;
-    padding: 6px;
-}
-
-.province-blason {
-    width: 42px;
-    height: 42px;
-
-    object-fit: contain;
-
-    display: block;
-}
-
-
-/* =====================================================
-   BLASON DANS LE TITRE DE LA PROVINCE
-===================================================== */
-
-.province-title {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.province-title .province-blason {
-    width: 46px;
-    height: 46px;
-
-    object-fit: contain;
-}
-
-
-/* =====================================================
-   MOBILE
-===================================================== */
-
-@media (max-width: 650px) {
-
-    .province-blason-wrapper {
-        width: 46px;
-        height: 46px;
-    }
-
-    .province-blason {
-        width: 36px;
-        height: 36px;
-    }
-
-    .province-title .province-blason {
-        width: 40px;
-        height: 40px;
-    }
-
-}
-
-
-
-/* =====================================================
-   SERVICE CHOICE
-===================================================== */
-
-.service-choice-grid {
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, 1fr);
-
-    gap: 25px;
-
-}
-
-
-.big-service-card {
-
-    border: none;
-
-    border-radius: 25px;
-
-    padding: 35px;
-
-    text-align: left;
-
-    min-height: 260px;
-
-    transition:
-        transform 0.2s,
-        box-shadow 0.2s;
-
-}
-
-
-.big-service-card:hover {
-
-    transform:
-        translateY(-5px);
-
-    box-shadow:
-        var(--shadow);
-
-}
-
-
-.big-icon {
-
-    width: 75px;
-
-    height: 75px;
-
-    background: white;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    border-radius: 20px;
-
-    font-size: 38px;
-
-    margin-bottom: 25px;
-
-}
-
-
-.big-service-card h2 {
-
-    margin-bottom: 8px;
-
-}
-
-
-.big-service-card p {
-
-    color: var(--muted);
-
-    margin-bottom: 25px;
-
-}
-
-
-.big-service-card span {
-
-    color: var(--primary);
-
-    font-weight: 700;
-
-}
-
-
-/* =====================================================
-   ESTABLISHMENTS
-===================================================== */
-
-.establishment-grid {
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, 1fr);
-
-    gap: 20px;
-
-}
-
-
-.establishment-card {
-
-    background: white;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 20px;
-
-    padding: 22px;
-
-    box-shadow:
-        0 5px 18px
-        rgba(0,0,0,0.04);
-
-}
-
-
-.establishment-top {
-
-    display: flex;
-
-    gap: 15px;
-
-    align-items: flex-start;
-
-}
-
-
-.establishment-icon {
-
-    width: 50px;
-
-    height: 50px;
-
-    border-radius: 14px;
-
-    background: #eaf7f6;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    font-size: 24px;
-
-    flex-shrink: 0;
-
-}
-
-
-.establishment-card h3 {
-
-    font-size: 17px;
-
-    margin-bottom: 5px;
-
-}
-
-
-.establishment-type {
-
-    color: var(--primary);
-
-    font-size: 12px;
-
-    font-weight: 700;
-
-}
-
-
-.establishment-info {
-
-    margin-top: 18px;
-
-    padding-top: 15px;
-
-    border-top:
-        1px solid var(--border);
-
-}
-
-
-.info-row {
-
-    display: flex;
-
-    gap: 10px;
-
-    margin: 9px 0;
-
-    color: var(--muted);
-
-    font-size: 14px;
-
-}
-
-
-.info-row strong {
-
-    color: var(--text);
-
-}
-
-
-.establishment-actions {
-
-    display: flex;
-
-    gap: 10px;
-
-    margin-top: 18px;
-
-}
-
-
-.action-button {
-
-    flex: 1;
-
-    text-align: center;
-
-    text-decoration: none;
-
-    padding: 11px;
-
-    border-radius: 11px;
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-}
-
-
-.call-button {
-
-    background: #e5f7f4;
-
-    color: var(--primary);
-
-}
-
-
-.map-button {
-
-    background: #edf4ff;
-
-    color: var(--blue);
-
-}
-
-
-/* =====================================================
-   ABOUT
-===================================================== */
-
-.about-card {
-
-    background: white;
-
-    max-width: 750px;
-
-    padding: 40px;
-
-    border-radius: 25px;
-
-    box-shadow: var(--shadow);
-
-}
-
-
-.about-icon {
-
-    width: 70px;
-
-    height: 70px;
-
-    border-radius: 20px;
-
-    background:
-        linear-gradient(
-            135deg,
-            var(--primary),
-            var(--secondary)
-        );
-
-    color: white;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    font-size: 35px;
-
-    margin-bottom: 20px;
-
-}
-
-
-.about-card h2 {
-
-    margin-bottom: 15px;
-
-}
-
-
-.about-card p {
-
-    color: var(--muted);
-
-    line-height: 1.7;
-
-    margin-bottom: 15px;
-
-}
-
-
-.about-features {
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(4, 1fr);
-
-    gap: 12px;
-
-    margin-top: 25px;
-
-}
-
-
-.about-features div {
-
-    background: #f5faf9;
-
-    padding: 15px;
-
-    border-radius: 13px;
-
-    text-align: center;
-
-    font-size: 20px;
-
-}
-
-
-.about-features strong {
-
-    display: block;
-
-    font-size: 12px;
-
-    margin-top: 7px;
-
-}
-
-.mini-drapeau {
-    width: 28px;
-    height: 19px;
-    object-fit: cover;
-    border-radius: 2px;
-    vertical-align: middle;
-    margin-right: 6px;
-}
-
-/* =====================================================
-   FOOTER
-===================================================== */
-
-.footer {
-
-    max-width: 1200px;
-
-    margin: auto;
-
-    padding:
-        30px 25px;
-
-    border-top:
-        1px solid var(--border);
-
-    display: flex;
-
-    justify-content: space-between;
-
-    gap: 20px;
-
-    color: var(--muted);
-
-    font-size: 13px;
-
-}
-
-
-.footer strong {
-
-    color: var(--text);
-
-}
-
-
-.footer p {
-
-    margin-top: 5px;
-
-}
-
-
-/* =====================================================
-   TABLETTE
-===================================================== */
-
-@media (max-width: 900px) {
-
-    .hero {
-
-        grid-template-columns: 1fr;
-
-        gap: 25px;
-
-    }
-
-
-    .hero-card {
-
-        max-width: 600px;
-
-    }
-
-
-    .province-grid {
-
-        grid-template-columns:
-            repeat(2, 1fr);
-
-    }
-
-
-    .establishment-grid {
-
-        grid-template-columns: 1fr;
-
-    }
-
-}
-
-
-/* =====================================================
-   MOBILE
-===================================================== */
-
-@media (max-width: 650px) {
-
-    .header-container {
-
-        height: 68px;
-
-        padding:
-            0 16px;
-
-    }
-
-
-    .desktop-nav {
-
-        display: none;
-
-    }
-
-
-    .mobile-menu-button {
-
-        display: block;
-
-    }
-
-
-    .main-container {
-
-        width: 100%;
-
-    }
-
-
-    .page {
-
-        padding:
-            28px 16px 45px;
-
-    }
-
-
-    .hero {
-
-        padding:
-            20px 0 40px;
-
-    }
-
-
-    .hero h1 {
-
-        font-size: 36px;
-
-    }
-
-
-    .hero p {
-
-        font-size: 16px;
-
-    }
-
-
-    .hero-card {
-
-        padding: 25px;
-
-    }
-
-
-    .service-grid {
-
-        grid-template-columns: 1fr;
-
-    }
-
-
-    .service-card {
-
-        padding: 20px;
-
-    }
-
-
-    .province-grid {
-
-        grid-template-columns: 1fr;
-
-    }
-
-
-    .service-choice-grid {
-
-        grid-template-columns: 1fr;
-
-    }
-
-
-    .big-service-card {
-
-        min-height: 220px;
-
-        padding: 25px;
-
-    }
-
-
-    .establishment-grid {
-
-        grid-template-columns: 1fr;
-
-    }
-
-
-    .about-card {
-
-        padding: 25px;
-
-    }
-
-
-    .about-features {
-
-        grid-template-columns:
-            repeat(2, 1fr);
-
-    }
-
-
-    .footer {
-
-        flex-direction: column;
-
-        padding:
-            25px 16px;
-
-    }
-
-}
-
-
-/* =====================================================
-   PETITS TELEPHONES
-===================================================== */
-
-@media (max-width: 380px) {
-
-    .logo-text strong {
-
-        font-size: 15px;
-
-    }
-
-
-    .hero h1 {
-
-        font-size: 31px;
-
-    }
-
-
-    .service-icon {
-
-        width: 50px;
-
-        height: 50px;
-
-    }
-
-
-    .establishment-actions {
-
-        flex-direction: column;
-
-    }
-
-}
-
-
-/* =====================================================
-   ARRIERE-PLAN VISUEL - ACCUEIL MEDIC INFO GABON
-   Image : assets/images/fond-sante-gabon.png
-===================================================== */
-
-#accueil .hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    border-radius: 26px;
-    padding: 50px 34px 65px;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(255, 255, 255, 0.91) 0%,
-            rgba(255, 255, 255, 0.84) 55%,
-            rgba(255, 255, 255, 0.68) 100%
-        ),
-        url("assets/images/fond-sante-gabon.webp");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-#accueil .hero-content {
-    position: relative;
-    z-index: 1;
-}
-
-#accueil .hero-card {
-    position: relative;
-    z-index: 1;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(5px);
-}
-
-@media (max-width: 900px) {
-    #accueil .hero {
-        padding: 38px 26px 45px;
-        background-position: 42% center;
-    }
-}
-
-@media (max-width: 650px) {
-    #accueil .hero {
-        padding: 28px 18px 35px;
-        border-radius: 18px;
-        background-position: 35% center;
-    }
-
-    #accueil .hero-card {
-        background: rgba(255, 255, 255, 0.96);
-    }
-}
-
-
-
-#provinces.provinces-background {
-    position: relative;
-    min-height: 100vh;
-
-    background:
-        linear-gradient(
-            rgba(0, 35, 25, 0.72),
-            rgba(0, 35, 25, 0.82)
-        ),
-        url("assets/images/carte.webp");
-
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: scroll;
-}
-
-
-#provinces .page-overlay {
-    position: relative;
-    z-index: 2;
-    min-height: 100vh;
-    padding: 25px 20px;
-}
-
-#provinces h1,
-#provinces p {
-    color: white;
-}
-
-
-/* ==========================================
-   MEDIC INFO GABON - ARRIERE-PLAN A PROPOS
-========================================== */
-
-#apropos.apropos-background {
-    position: relative;
-    isolation: isolate;
-    min-height: 100vh;
-
-    background-image:
-        linear-gradient(
-            rgba(0, 45, 48, 0.70),
-            rgba(0, 45, 48, 0.78)
-        ),
-        url("assets/images/propos.webp");
-
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: scroll;
-}
-
-/* En-tête transparent */
-
-#apropos .page-header {
-    position: relative;
-    z-index: 1;
-}
-
-#apropos .page-header h1 {
-    color: #ffffff;
-}
-
-#apropos .page-header .page-badge {
-    background: rgba(255,255,255,0.18);
-    color: #ffffff;
-}
-
-/* Bouton retour */
-
-#apropos .back-button {
-    color: #ffffff;
-}
-
-/* Carte de présentation */
-
-#apropos .about-card {
-    position: relative;
-    z-index: 1;
-
-    max-width: 500px;
-    margin: 5px;
-
-    background: rgba(255,255,255,0.95);
-
-    border: 1px solid rgba(255,255,255,0.5);
-    border-radius: 22px;
-
-    padding: 35px;
-
-    box-shadow: 0 12px 35px rgba(0,0,0,0.20);
-}
-
-/* Adaptation téléphone */
-
-@media (max-width: 650px) {
-
-    #apropos.apropos-background {
-        background-position: center;
-    }
-
-    #apropos .about-card {
-        padding: 22px;
-        margin: 15px auto;
-    }
-
-}
-
-
-/* =========================================
-   RESPONSIVE GLOBAL DES IMAGES
-========================================= */
-
-img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-}
-
-/* Images dans les cartes et les sections */
-.card img,
-.service-card img,
-.about-card img,
-.establishment-card img,
-.province-card img {
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-/* Eviter les débordements horizontaux */
-html,
-body {
-    width: 100%;
-    overflow-x: hidden;
-}
-
-.main-container,
-.page,
-.about-card,
-.hero,
-.hero-card {
-    min-width: 0;
-    max-width: 100%;
-}
-
-/* Adaptation des images sur téléphone */
-@media (max-width: 650px) {
-    img {
-        max-width: 100%;
-        height: auto;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-        gap: 22px;
-    }
-
-    .about-card {
-        width: 100%;
-        padding: 20px;
-    }
-
-    #accueil .hero {
-        background-position: center;
-        background-size: cover;
-    }
-
-    #provinces.provinces-background {
-        background-position: center;
-        background-size: cover;
-    }
-}
-
-/* Petits téléphones */
-@media (max-width: 380px) {
-    .page {
-        padding-left: 12px;
-        padding-right: 12px;
-    }
-
-    .about-card,
-    .hero-card {
-        padding: 17px;
-    }
-}
-
-
-/* ==========================================
-   CORRECTION RESPONSIVE - MEDIC INFO GABON
-========================================== */
-
-/* Empêcher les débordements */
-html,
-body {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-}
-
-.main-container,
-.page {
-    width: 100%;
-    min-width: 0;
-}
-
-/* Images intégrées dans le HTML */
-img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-}
-
-/* Images des cartes */
-.establishment-card img,
-.province-card img,
-.about-card img,
-.service-card img {
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-/* Arrière-plan de l'accueil */
-#accueil .hero {
-    width: 100%;
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-}
-
-/* Arrière-plan des provinces */
-#provinces.provinces-background {
-    width: 100%;
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-attachment: scroll;
-}
-
-/* Arrière-plan À propos */
-#apropos.apropos-background {
-    width: 100%;
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-attachment: scroll;
-}
-
-/* Cartes */
-#apropos .about-card {
-    width: 100%;
-    max-width: 750px;
-    margin: 20px auto;
-}
-
-/* ==========================================
-   TELEPHONES
-========================================== */
-
-@media (max-width: 650px) {
-
-    .page {
-        padding: 22px 14px 35px;
-    }
-
-    /* Accueil */
-    #accueil .hero {
-        min-height: 380px;
-        padding: 25px 16px;
-        grid-template-columns: 1fr;
-        background-position: 58% center;
-        border-radius: 16px;
-    }
-
-    /* Provinces */
-    #provinces.provinces-background {
-        min-height: 100vh;
-        background-position: 55% center;
-    }
-
-    #provinces .page-overlay {
-        padding: 20px 5px;
-    }
-
-    /* À propos */
-    #apropos.apropos-background {
-        min-height: 100vh;
-        background-position: 60% center;
-    }
-
-    #apropos .about-card {
-        width: 100%;
-        max-width: 100%;
-        margin: 15px auto;
-        padding: 20px;
-        border-radius: 17px;
-    }
-
-    /* Drapeau */
-    .hero-badge img,
-    .mini-drapeau {
-        object-fit: cover;
-    }
-
-    /* Grilles */
-    .about-features {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .establishment-grid,
-    .service-grid,
-    .service-choice-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* ==========================================
-   TRES PETITS TELEPHONES
-========================================== */
-
-@media (max-width: 380px) {
-
-    .page {
-        padding-left: 10px;
-        padding-right: 10px;
-    }
-
-    #accueil .hero {
-        min-height: 340px;
-        padding: 20px 12px;
-    }
-
-    #apropos .about-card {
-        padding: 16px;
-    }
-
-    .about-features {
-        gap: 8px;
-    }
-}
+</html>
