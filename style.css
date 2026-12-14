@@ -1850,3 +1850,83 @@ button {
     }
 
 }
+
+
+/* =========================================
+   RESPONSIVE GLOBAL DES IMAGES
+========================================= */
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Images dans les cartes et les sections */
+.card img,
+.service-card img,
+.about-card img,
+.establishment-card img,
+.province-card img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Eviter les débordements horizontaux */
+html,
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.main-container,
+.page,
+.about-card,
+.hero,
+.hero-card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Adaptation des images sur téléphone */
+@media (max-width: 650px) {
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .about-card {
+        width: 100%;
+        padding: 20px;
+    }
+
+    #accueil .hero {
+        background-position: center;
+        background-size: cover;
+    }
+
+    #provinces.provinces-background {
+        background-position: center;
+        background-size: cover;
+    }
+}
+
+/* Petits téléphones */
+@media (max-width: 380px) {
+    .page {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .about-card,
+    .hero-card {
+        padding: 17px;
+    }
+}
+
