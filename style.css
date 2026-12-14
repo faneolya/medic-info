@@ -1703,7 +1703,7 @@ button {
             rgba(255, 255, 255, 0.84) 55%,
             rgba(255, 255, 255, 0.68) 100%
         ),
-        url("assets/images/fond-sante-gabon.png");
+        url("assets/images/fond-sante-gabon.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -1751,7 +1751,7 @@ button {
             rgba(0, 35, 25, 0.72),
             rgba(0, 35, 25, 0.82)
         ),
-        url("assets/images/carte.jpeg");
+        url("assets/images/carte.webp");
 
     background-position: center;
     background-size: cover;
@@ -1787,7 +1787,7 @@ button {
             rgba(0, 45, 48, 0.70),
             rgba(0, 45, 48, 0.78)
         ),
-        url("assets/images/propos.jpg");
+        url("assets/images/propos.webp");
 
     background-position: center;
     background-size: cover;
