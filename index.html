@@ -146,7 +146,10 @@
                 </div>
 
 
-                <div class="hero-card">
+              
+
+            </div> <br><br>
+<div>  <div class="hero-card">
 
                     <div class="hero-card-icon">
                         🏥
@@ -162,11 +165,8 @@
                         des établissements de santé.
                     </p>
 
-                </div>
-
-            </div>
-
-
+                </div></div>
+<br><br>
 
             <!-- Services -->
 
@@ -244,62 +244,40 @@
      PROVINCES
 ===================================================== -->
 
-        <section id="provinces" class="page">
+       
+<section id="provinces" class="page provinces-background">
 
-            <div class="page-header">
+    <div class="page-overlay">
 
-                <button class="back-button" onclick="retourAccueil()">
-                    ← Retour
-                </button>
+        <div class="page-header">
 
-<span class="hero-badge">
+            <button class="back-button" onclick="retourAccueil()">
+                ← Retour
+            </button>
 
-                        <img src="assets/images/drapeau-gabon.jpg" alt="Drapeau du Gabon">
+            <span class="hero-badge">
+                <img src="assets/images/drapeau-gabon.jpg"
+                     alt="Drapeau du Gabon">
+                Santé au Gabon
+            </span>
 
-                        Santé au Gabon
+            <h1>Choisir une province</h1>
 
-                    </span>
-                
+            <p>
+                Sélectionnez une province pour voir
+                les établissements disponibles.
+            </p>
 
+        </div>
 
-                <h1>
-                    Choisir une province
-                </h1>
+        <!-- Liste provinces -->
+        <div id="listeProvinces" class="province-grid">
+            <!-- Généré par JavaScript -->
+        </div>
 
+    </div>
 
-                <p>
-                    Sélectionnez une province pour voir
-                    les établissements disponibles.
-                </p>
-
-            </div>
-
-
-
-            <!-- Recherche -->
-
-            <div class="search-box">
-
-                <span>
-                    🔎
-                </span>
-
-                <input type="text" id="rechercheProvince" placeholder="Rechercher une province..."
-                    oninput="filtrerProvinces()">
-
-            </div>
-
-
-
-            <!-- Liste provinces -->
-
-            <div id="listeProvinces" class="province-grid">
-
-                <!-- Généré par JavaScript -->
-
-            </div>
-
-        </section>
+</section>
 
 
 
@@ -324,10 +302,6 @@
                 <h1 id="nomProvince">
                 </h1>
 
-
-                <p>
-                    Que souhaitez-vous rechercher ?
-                </p>
 
             </div>
 
@@ -441,8 +415,7 @@
      À PROPOS
 ===================================================== -->
 
-        <section id="apropos" class="page">
-
+<section id="apropos" class="page apropos-background">
             <div class="page-header">
 
                 <button class="back-button" onclick="retourAccueil()">
@@ -456,7 +429,7 @@
 
 
                 <h1>
-                    À propos
+                   À PROPOS DE MEDIC INFO GABON
                 </h1>
 
             </div>
@@ -473,17 +446,19 @@
                 </h2>
 
                 <p>
-                    MEDIC INFO GABON est une application web
-                    destinée à faciliter la recherche des
-                    établissements de santé au Gabon.
-                </p>
+                
 
-                <p>
-                    L'application permet de rechercher des
-                    hôpitaux et pharmacies par province et
-                    d'accéder rapidement à leurs informations.
-                </p>
+MEDIC INFO GABON est une application web conçue pour faciliter l'accès à l'information sanitaire au Gabon.
 
+<br><br> Notre plateforme permet aux utilisateurs de rechercher facilement les établissements de santé, notamment les hôpitaux, les centres médicaux et les pharmacies, en fonction de leur province.
+
+<br><br> Elle met à disposition les informations essentielles sur les structures sanitaires afin de permettre à chacun de les identifier et de les localiser plus rapidement.
+
+<br><br> Notre ambition : Rapprocher les populations des services de santé grâce au numérique, en rendant l'information sanitaire plus accessible, plus claire et plus facile à consulter.
+
+                </p>
+<p> MEDIC INFO GABON – L'information sanitaire à portée de main.
+</p>
 
                 <div class="about-features">
 
