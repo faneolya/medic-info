@@ -1930,3 +1930,157 @@ body {
     }
 }
 
+
+/* ==========================================
+   CORRECTION RESPONSIVE - MEDIC INFO GABON
+========================================== */
+
+/* Empêcher les débordements */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.main-container,
+.page {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Images intégrées dans le HTML */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Images des cartes */
+.establishment-card img,
+.province-card img,
+.about-card img,
+.service-card img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Arrière-plan de l'accueil */
+#accueil .hero {
+    width: 100%;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+/* Arrière-plan des provinces */
+#provinces.provinces-background {
+    width: 100%;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+
+/* Arrière-plan À propos */
+#apropos.apropos-background {
+    width: 100%;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+
+/* Cartes */
+#apropos .about-card {
+    width: 100%;
+    max-width: 750px;
+    margin: 20px auto;
+}
+
+/* ==========================================
+   TELEPHONES
+========================================== */
+
+@media (max-width: 650px) {
+
+    .page {
+        padding: 22px 14px 35px;
+    }
+
+    /* Accueil */
+    #accueil .hero {
+        min-height: 380px;
+        padding: 25px 16px;
+        grid-template-columns: 1fr;
+        background-position: 58% center;
+        border-radius: 16px;
+    }
+
+    /* Provinces */
+    #provinces.provinces-background {
+        min-height: 100vh;
+        background-position: 55% center;
+    }
+
+    #provinces .page-overlay {
+        padding: 20px 5px;
+    }
+
+    /* À propos */
+    #apropos.apropos-background {
+        min-height: 100vh;
+        background-position: 60% center;
+    }
+
+    #apropos .about-card {
+        width: 100%;
+        max-width: 100%;
+        margin: 15px auto;
+        padding: 20px;
+        border-radius: 17px;
+    }
+
+    /* Drapeau */
+    .hero-badge img,
+    .mini-drapeau {
+        object-fit: cover;
+    }
+
+    /* Grilles */
+    .about-features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .establishment-grid,
+    .service-grid,
+    .service-choice-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   TRES PETITS TELEPHONES
+========================================== */
+
+@media (max-width: 380px) {
+
+    .page {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    #accueil .hero {
+        min-height: 340px;
+        padding: 20px 12px;
+    }
+
+    #apropos .about-card {
+        padding: 16px;
+    }
+
+    .about-features {
+        gap: 8px;
+    }
+}
